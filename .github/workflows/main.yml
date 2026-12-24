@@ -1,0 +1,50 @@
+
+name: Build NothingYouTube F11
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Find and build project
+        shell: pwsh
+        run: |
+          $project = Get-ChildItem -Path . -Filter NothingYouTube.csproj -Recurse |
+            Select-Object -First 1
+
+          if (-not $project) {
+            throw "NothingYouTube.csproj not found!"
+          }
+
+          dotnet publish "$($project.FullName)" `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            --output "$env:GITHUB_WORKSPACE\publish"
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: NothingYouTube-F11
+          path: publish/NothingYouTube.exe
+          if-no-files-found: error
