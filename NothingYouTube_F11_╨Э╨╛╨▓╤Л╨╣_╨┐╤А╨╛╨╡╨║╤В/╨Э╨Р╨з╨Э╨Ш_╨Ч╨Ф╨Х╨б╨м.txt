@@ -1,0 +1,33 @@
+NOTHINGYOUTUBE — ОТДЕЛЬНЫЙ НОВЫЙ ПРОЕКТ
+
+Этот архив предназначен для создания НОВОГО репозитория GitHub.
+Старый репозиторий NothingYouTube менять не нужно.
+
+ЧТО ВНУТРИ
+- .github/workflows/build-windows.yml — автоматическая сборка EXE на GitHub Actions.
+- NothingYouTube/ — исходный код приложения, иконка и настройки проекта.
+
+КАК СОЗДАТЬ НОВЫЙ ПРОЕКТ
+1. Распакуй этот архив в папку на компьютере.
+2. Открой https://github.com/new
+3. В Repository name напиши: NothingYouTube-F11
+4. Выбери Private.
+5. НЕ ставь галочки Add a README, .gitignore или license.
+6. Нажми Create repository.
+7. На новой странице нажми Add file -> Upload files.
+8. Открой распакованную папку и перетащи в окно GitHub ДВЕ папки: .github и NothingYouTube. Не загружай сам zip-файл.
+9. Нажми Commit changes.
+10. Открой Actions. Дождись зелёной галочки у сборки.
+11. Открой успешный запуск, нажми число возле Artifacts и скачай артефакт NothingYouTube.exe.
+12. Распакуй скачанный ZIP и запусти NothingYouTube.exe.
+
+УПРАВЛЕНИЕ
+- F11 — полноэкранный режим приложения.
+- F11 ещё раз — вернуться к обычному окну.
+- В полноэкранном режиме прячутся верхняя панель Nothing, боковое меню и панель задач Windows.
+
+ВАЖНО
+- Исходный проект написан для Windows и собирается на Windows runner в GitHub Actions.
+- На твоём компьютере не нужно устанавливать .NET SDK.
+- Для работы встроенного YouTube нужен Microsoft Edge WebView2 Runtime; на большинстве Windows 11 он уже установлен.
+- При первом использовании нужен интернет.
